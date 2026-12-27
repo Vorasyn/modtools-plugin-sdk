@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>Skyrim INI 配置</title>
+  <style>
+    :root {
+      --bg: #1b1d22;
+      --panel: #23262c;
+      --line: #343944;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #3d7eff;
+      --warn: #e6a23c;
+      --ok: #3dd68c;
+      --danger: #f07178;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 16px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1 { font-size: 18px; margin: 0 0 6px; }
+    .lead { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 14px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    select, button, input[type="number"], input[type="text"] {
+      font: inherit;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      padding: 7px 10px;
+    }
+    select { min-width: 220px; }
+    button {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      padding: 8px 14px;
+    }
+    button.secondary { background: #3a3f4a; }
+    button.warn { background: #8a5a12; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .path {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      background: #2a2e36;
+    }
+    .tabs button.active { background: var(--accent); }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 12px;
+    }
+    .section {
+      margin-bottom: 14px;
+    }
+    .section-common {
+      padding: 10px;
+      border: 1px solid #3a4a6a;
+      border-radius: 8px;
+      background: #1e2430;
+    }
+    .section-uncommon {
+      margin-bottom: 8px;
+      padding: 6px 10px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #1c1f25;
+    }
+    .section-uncommon summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 0 8px;
+      list-style: none;
+    }
+    .section-uncommon summary::-webkit-details-marker { display: none; }
+    .section-uncommon summary::before {
+      content: '▸ ';
+      color: var(--accent);
+    }
+    .section-uncommon[open] summary::before { content: '▾ '; }
+    .section h2 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: #9ec1ff;
+      background: #2a3a5a;
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px 12px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.18);
+    }
+    label.field.row {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    label.field strong {
+      display: block;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    label.field small {
+      display: block;
+      color: #7a8088;
+      font-size: 11px;
+      margin-top: 1px;
+    }
+    label.field input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      flex: 0 0 auto;
+    }
+    label.field textarea.long {
+      width: 100%;
+      min-height: 64px;
+      font: inherit;
+      font-size: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #15171b;
+      color: var(--text);
+      padding: 7px 10px;
+      resize: vertical;
+    }
+    textarea.raw {
+      width: 100%;
+      min-height: 420px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      resize: vertical;
+      background: #15171b;
+      color: #d7dbe0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    #status.ok { color: var(--ok); }
+    #status.err { color: var(--danger); }
+    #status.warn { color: var(--warn); }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+    .hidden { display: none !important; }
+    .notice {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #5a4a22;
+      background: #2a2416;
+      color: #e6d5a8;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .notice strong { color: #f0e0b0; }
+  </style>
+</head>
+<body>
+  <h1>Skyrim INI 配置</h1>
+  <p class="lead">
+    编辑 <code>Documents\My Games\Skyrim</code>（或 SE 对应目录）下的
+    <code>Skyrim.ini</code> / <code>SkyrimPrefs.ini</code>。保存前会备份到插件私有 data。
+  </p>
+  <aside class="notice" role="note">
+    <strong>声明：</strong>修改 INI 可能导致无法启动或画质异常；保存前会自动备份到本插件 data。
+    独占全屏分辨率须为显示器支持的模式，异形屏请用「修复显示」或无边框窗口。
+    本扩展不代表官方背书，风险自负；请同时遵守 ModPilot《管理器插件使用须知》。
+  </aside>
+
+  <div class="toolbar">
+    <select id="game" title="选择 Skyrim 游戏"></select>
+    <button id="reload" type="button" class="secondary">重新加载</button>
+    <button id="fixDisplay" type="button" class="warn" disabled title="无边框 + 1920x1080，关掉独占全屏">修复显示</button>
+    <button id="save" type="button" disabled>保存当前文件</button>
+    <button id="saveBoth" type="button" class="warn" disabled>全部保存</button>
+  </div>
+  <div class="path" id="path">未选择游戏</div>
+
+  <div class="tabs">
+    <button type="button" class="active" data-tab="prefs-form">SkyrimPrefs.ini</button>
+    <button type="button" data-tab="ini-form">Skyrim.ini</button>
+    <button type="button" data-tab="prefs-raw">Prefs 原文</button>
+    <button type="button" data-tab="ini-raw">INI 原文</button>
+  </div>
+
+  <div id="tab-prefs-form" class="panel">
+    <p class="hint">
+      上方<strong>常用配置</strong>优先改；下方按小节折叠<strong>不常用</strong>（文件里其余全部键）。
+      独占全屏分辨率必须显示器支持，异形屏优先用「修复显示」。
+    </p>
+    <div id="prefsForm"></div>
+  </div>
+  <div id="tab-ini-form" class="panel hidden">
+    <p class="hint">
+      常用项置顶；其余键按 <code>[Section]</code> 归入不常用并可折叠。
+      <code>uGridsToLoad</code> 等为高危项，改前请备份。
+    </p>
+    <div id="iniForm"></div>
+  </div>
+  <div id="tab-prefs-raw" class="panel hidden">
+    <textarea class="raw" id="prefsRaw" spellcheck="false"></textarea>
+  </div>
+  <div id="tab-ini-raw" class="panel hidden">
+    <textarea class="raw" id="iniRaw" spellcheck="false"></textarea>
+  </div>
+
+  <div id="status">正在连接宿主…</div>
+  <!--
+    Same-folder script + host ?v= cache-bust (OpenExtensionPanel appends ?v= to the HTML URL).
+    Avoid /extension.js absolute path and unbustable cached copies — that caused intermittent
+    “准备连接宿主…” hangs while smaller sample plugins still worked.
+  -->
+  <script>
+    (function () {
+      var statusEl = document.getElementById('status');
+      var q = location.search || ('?t=' + Date.now());
+      var s = document.createElement('script');
+      s.src = 'extension.js' + q;
+      s.async = false;
+      s.onload = function () {
+        window.__skyrimIniScriptLoaded = true;
+      };
+      s.onerror = function () {
+        if (statusEl) {
+          statusEl.textContent = 'extension.js 加载失败。请到「扩展 → 开发者」重新从文件夹安装 skyrim-ini-editor。';
+          statusEl.className = 'err';
+        }
+      };
+      document.body.appendChild(s);
+      setTimeout(function () {
+        if (!window.__skyrimIniBooted && statusEl && statusEl.textContent.indexOf('连接') >= 0) {
+          statusEl.textContent = '仍在等待脚本/宿主。若超过数秒无变化：关闭面板重开，或重新安装本插件（清掉 WebView 缓存的旧 JS）。';
+          statusEl.className = 'warn';
+        }
+      }, 6000);
+    })();
+  </script>
+</body>
+</html>

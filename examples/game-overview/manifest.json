@@ -1,0 +1,14 @@
+{
+  "id": "com.vorasyn.game-overview",
+  "name": "游戏与档案一览",
+  "version": "0.1.1",
+  "engines": { "modtools": ">=0.1.0" },
+  "main": "extension.js",
+  "capabilities": ["games.read", "mods.read", "launch.read", "profiles.read"],
+  "ui": {
+    "contributes": {
+      "views": [{ "id": "main", "title": "游戏与档案一览", "path": "ui/index.html" }],
+      "commands": [{ "id": "refresh", "title": "刷新概览" }]
+    }
+  }
+}

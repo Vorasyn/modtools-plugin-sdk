@@ -1,0 +1,24 @@
+{
+  "id": "com.vorasyn.skyrim-localize",
+  "name": "上古卷轴汉化",
+  "version": "0.2.0",
+  "engines": { "modtools": ">=0.1.0" },
+  "kind": "ai_skill",
+  "main": "ui/app.js",
+  "capabilities": ["ai.tools.call", "games.read", "mods.read", "loc.read", "loc.write"],
+  "skills": [
+    {
+      "id": "skyrim_localize",
+      "name": "汉化上古卷轴 Mod",
+      "description": "读取上古卷轴 Mod 的语言文件和 ESP 里的英文，译成中文，确认后写成覆盖。不修改原 BSA 和 ESP。",
+      "instructions": "只处理上古卷轴（天际、末日孤寂等 Bethesda 档案）。先用 mods.list_installed.v1 确认 mod_id。语言文件用 loc.extract，插件正文用 esp.extract，参数都带 game_id 和 mod_id。kind 为 id 的条目不要翻译。保留 %s、%d、%1$s、§，以及原文里的 <...> 标记，不要改键名。MCM 用 loc.write 写成 Interface/Translations/*_chinese.txt，字符串表写成 Strings/*_Chinese.STRINGS。ESP 用 esp.write 写成覆盖目录里的新插件，原 ESP 只读。先用不带 confirm 的写入把路径给用户看；用户明确同意后，再用同一批 entries 把 confirm 设为 true。loc 一次最多 400 条，esp.extract 也是一页 400 条；truncated 为 true 时用 offset 读下一页，再写入。后一次写入会叠在已有的中文插件上。不要调用 bsa.unpack，不要改原 jar、BSA、ESP。BSA 由管理器直接读取。写完后提醒：语言文件仍显示英文时，把 Skyrim.ini 的 sLanguage 设为 CHINESE；插件译文要在管理器里启动游戏才会盖过原 ESP。",
+      "tools": ["mods.list_installed.v1", "loc.extract", "loc.write", "esp.extract", "esp.write", "bsa.list"]
+    }
+  ],
+  "ui": {
+    "contributes": {
+      "views": [{ "id": "main", "title": "上古卷轴汉化", "path": "ui/index.html" }],
+      "commands": [{ "id": "extract", "title": "读取 Mod 英文语言文本" }]
+    }
+  }
+}

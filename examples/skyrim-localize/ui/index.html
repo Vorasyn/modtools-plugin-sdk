@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>上古卷轴汉化</title>
+  <style>
+    :root {
+      --bg: #1b1d22;
+      --panel: #23262c;
+      --line: #343944;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #3d7eff;
+      --ok: #3dd68c;
+      --warn: #e6a23c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 16px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1 { font-size: 18px; margin: 0 0 6px; }
+    .lead { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
+    .toolbar, .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    select, button, input[type="search"] {
+      font: inherit;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      padding: 7px 10px;
+    }
+    select { max-width: 100%; }
+    button { background: var(--accent); border-color: transparent; color: #fff; cursor: pointer; }
+    button.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    button:disabled { opacity: 0.55; cursor: default; }
+    #status { font-size: 13px; line-height: 1.45; color: var(--muted); min-height: 1.4em; }
+    #status.warn { color: var(--warn); }
+    #status.ok { color: var(--ok); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .key { font-family: Consolas, monospace; word-break: break-all; }
+    .src { white-space: pre-wrap; color: #c4c7c5; }
+    textarea {
+      width: 100%;
+      min-height: 52px;
+      resize: vertical;
+      font: inherit;
+      color: var(--text);
+      background: #16181c;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px;
+    }
+    .skip { opacity: 0.55; }
+    .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>上古卷轴汉化</h1>
+  <p class="lead">读取 Mod 里的英文 MCM、字符串表，以及 ESP 里的名称、书信和对话。确认后写成中文覆盖。原 BSA 和 ESP 不会被修改。插件译文写到档案的覆盖目录，启动游戏时优先加载。</p>
+  <div class="toolbar">
+    <select id="game" aria-label="游戏"></select>
+    <select id="mod" aria-label="Mod"></select>
+    <button id="extract" type="button">读取原文</button>
+  </div>
+  <div class="row-actions">
+    <input id="filter" type="search" placeholder="筛选键或原文"/>
+    <button id="preview" class="ghost" type="button" disabled>预览路径</button>
+    <button id="write" type="button" disabled>写入覆盖</button>
+  </div>
+  <div id="status">准备连接宿主…</div>
+  <div id="table"></div>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

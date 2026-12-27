@@ -1,0 +1,14 @@
+{
+  "id": "com.vorasyn.skyrim-ini-editor",
+  "name": "Skyrim INI 配置",
+  "version": "0.2.1",
+  "engines": { "modtools": ">=0.1.0" },
+  "main": "ui/extension.js",
+  "capabilities": ["games.read", "fs.config"],
+  "ui": {
+    "contributes": {
+      "views": [{ "id": "main", "title": "Skyrim INI", "path": "ui/index.html" }],
+      "commands": [{ "id": "reloadIni", "title": "重新加载 Skyrim INI" }]
+    }
+  }
+}

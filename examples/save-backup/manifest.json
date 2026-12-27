@@ -1,0 +1,14 @@
+{
+  "id": "com.vorasyn.save-backup",
+  "name": "存档备份",
+  "version": "0.1.0",
+  "engines": { "modtools": ">=0.1.0" },
+  "main": "extension.js",
+  "capabilities": ["games.read", "profiles.read", "fs.saves"],
+  "ui": {
+    "contributes": {
+      "views": [{ "id": "main", "title": "存档备份", "path": "ui/index.html" }],
+      "commands": [{ "id": "backupNow", "title": "立即备份当前档案存档" }]
+    }
+  }
+}
